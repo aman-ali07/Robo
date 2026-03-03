@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RoboAlchmist – Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #080808;
+            --bg2: #121212;
+            --bg3: #1a1a1a;
+            --bg4: #1e1e1e;
+            --border: #ffffff1a;
+            --border2: #ffffff26;
+            --text: #f5f5f7;
+            --muted: #86868b;
+            --accent: #00d68f;
+            --danger: #f97373;
+            --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --r8: 8px;
+            --r12: 12px;
+            --r16: 16px;
+            --t: .22s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #1b2933 0, #050608 55%);
+            color: var(--text);
+            font-family: var(--font);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            height: 64px;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(5, 6, 8, 0.9);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #050608;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .logo span {
+            color: var(--muted);
+        }
+
+        .tag-pill {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 999px;
+            border: 1px solid var(--border2);
+            padding: 4px 10px;
+            color: var(--muted);
+        }
+
+        main {
+            max-width: 1120px;
+            margin: 24px auto 40px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 960px) {
+            main {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -.4px;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: .9rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .pill-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .card {
+            background: radial-gradient(circle at top left, #222b33 0, #111217 55%);
+            border-radius: var(--r16);
+            padding: 18px 18px 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 18px 40px #00000088;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: .9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--muted);
+        }
+
+        .status-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: .78rem;
+            color: var(--muted);
+        }
+
+        .status-dot span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 6px var(--accent);
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 14px;
+            margin-top: 8px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .field label {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            color: var(--muted);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            background: rgba(10, 12, 16, 0.9);
+            border-radius: var(--r8);
+            border: 1px solid var(--border2);
+            padding: 8px 10px;
+            color: var(--text);
+            font-size: .85rem;
+            font-family: var(--font);
+            outline: none;
+        }
+
+        input[type="text"]::placeholder,
+        textarea::placeholder {
+            color: var(--muted);
+        }
+
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        textarea {
+            min-height: 72px;
+            resize: vertical;
+        }
+
+        .file-input {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .8rem;
+            color: var(--muted);
+        }
+
+        .file-input input[type="file"] {
+            font-size: .78rem;
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-primary,
+        .btn-ghost,
+        .btn-danger {
+            border-radius: var(--r8);
+            border: 1px solid transparent;
+            padding: 8px 14px;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            color: var(--text);
+            transition: background var(--t), border-color var(--t), color var(--t), transform var(--t);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #020617;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 30px #00d68f40;
+        }
+
+        .btn-ghost {
+            border-color: var(--border2);
+            color: var(--muted);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-danger {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: rgba(248, 113, 113, .08);
+        }
+
+        .login-note {
+            font-size: .78rem;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .8rem;
+        }
+
+        thead {
+            color: var(--muted);
+        }
+
+        th,
+        td {
+            padding: 6px 6px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, .04);
+        }
+
+        tbody tr:hover {
+            background: rgba(15, 23, 42, .55);
+        }
+
+        .pill {
+            border-radius: 999px;
+            padding: 2px 8px;
+            font-size: .7rem;
+            border: 1px solid var(--border2);
+            color: var(--muted);
+        }
+
+        .pill.featured {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: .78rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: .78rem;
+            color: var(--muted);
+        }
+
+        .status-badge span {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #22c55e;
+        }
+
+        .muted-strong {
+            font-size: .78rem;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .muted-strong code {
+            background: rgba(15, 23, 42, .8);
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">⚙</div>
+            Robo<span>Alchmist</span> Admin
+        </div>
+        <div class="status-badge" id="adminStatus">
+            <span></span> Checking session…
+        </div>
+    </header>
+
+    <main>
+        <!-- LEFT: AUTH + PRODUCT FORM -->
+        <section>
+            <h1>Product Catalogue Control</h1>
+            <p class="subtitle">Create and edit products that appear on the public store.</p>
+
+            <!-- Auth card -->
+            <div class="card" id="authCard">
+                <div class="card-header">
+                    <div class="card-title">Admin Login</div>
+                    <div class="status-dot"><span></span> Restricted area</div>
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label>Email</label>
+                        <input type="text" id="adminEmail" placeholder="you@roboalchmist.com" autocomplete="email" />
+                    </div>
+                    <div class="field">
+                        <label>Password</label>
+                        <input type="password" id="adminPassword" placeholder="••••••••" autocomplete="current-password" />
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button class="btn-primary" id="loginBtn">Sign in</button>
+                    <button class="btn-ghost" id="logoutBtn" style="display:none">Sign out</button>
+                </div>
+                <p class="login-note">
+                    Use a Supabase <strong>email/password</strong> admin account. In the database we keep an
+                    <code>admin_users</code> allowlist — only those users can create/update products and upload images.
+                    Keep sign‑ups disabled so only you can access this portal.
+                </p>
+            </div>
+
+            <!-- Product form -->
+            <div class="card" id="productCard" style="margin-top:16px;opacity:.45;pointer-events:none">
+                <div class="card-header">
+                    <div class="card-title">Product Details</div>
+                    <div class="tag-pill" id="formModePill">New product</div>
+                </div>
+
+                <form id="productForm">
+                    <input type="hidden" id="productId" />
+                    <div class="field-grid">
+                        <div class="field">
+                            <label>Name</label>
+                            <input type="text" id="name" placeholder="FPV Racing Frame 5&quot;" required />
+                        </div>
+                        <div class="field">
+                            <label>Category</label>
+                            <select id="category" required>
+                                <option value="drones">Drones</option>
+                                <option value="training">Training</option>
+                                <option value="iot">IoT Projects</option>
+                                <option value="diy">DIY Kits</option>
+                                <option value="parts">Parts & Accessories</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Price (₹)</label>
+                            <input type="number" id="price" min="0" step="1" placeholder="1299" required />
+                        </div>
+                        <div class="field">
+                            <label>Original Price (₹)</label>
+                            <input type="number" id="original_price" min="0" step="1" placeholder="1799" />
+                        </div>
+                        <div class="field">
+                            <label>Badge</label>
+                            <select id="badge">
+                                <option value="">None</option>
+                                <option value="hot">Hot</option>
+                                <option value="new">New</option>
+                                <option value="sale">Sale</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Featured</label>
+                            <select id="featured">
+                                <option value="false">No</option>
+                                <option value="true">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field" style="margin-top:10px">
+                        <label>Description</label>
+                        <textarea id="description" placeholder="Short description for SEO & product details."></textarea>
+                    </div>
+
+                    <div class="field" style="margin-top:10px">
+                        <label>Product Image</label>
+                        <div class="file-input">
+                            <input type="file" id="imageFile" accept="image/*" />
+                            <span id="imageInfo" class="muted">Will upload to Supabase bucket
+                                <code>product-images</code>.</span>
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" class="btn-ghost" id="resetFormBtn">Reset</button>
+                        <button type="submit" class="btn-primary" id="saveProductBtn">Save product</button>
+                    </div>
+                    <p class="muted-strong">
+                        Make sure you created a Storage bucket named <code>product-images</code> (public read) in
+                        Supabase.
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- RIGHT: PRODUCT LIST -->
+        <section>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Products on Store</div>
+                    <div class="muted" id="productsMeta">Loading…</div>
+                </div>
+
+                <div style="max-height:480px;overflow:auto;border-radius:12px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.65);">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Flags</th>
+                                <th style="width:120px">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTbody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        const statusEl = document.getElementById('adminStatus');
+        const authCard = document.getElementById('authCard');
+        const productCard = document.getElementById('productCard');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const emailInput = document.getElementById('adminEmail');
+        const passwordInput = document.getElementById('adminPassword');
+        const productsMeta = document.getElementById('productsMeta');
+        const productsTbody = document.getElementById('productsTbody');
+        const productForm = document.getElementById('productForm');
+        const formModePill = document.getElementById('formModePill');
+        const resetFormBtn = document.getElementById('resetFormBtn');
+        const saveProductBtn = document.getElementById('saveProductBtn');
+        const imageFileInput = document.getElementById('imageFile');
+        const imageInfo = document.getElementById('imageInfo');
+
+        function setAdminUi(authenticated, userEmail) {
+            if (authenticated) {
+                statusEl.innerHTML = '<span></span> Signed in as ' + (userEmail || 'admin');
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-flex';
+                productCard.style.opacity = '1';
+                productCard.style.pointerEvents = 'auto';
+            } else {
+                statusEl.innerHTML = '<span></span> Not signed in';
+                loginBtn.style.display = 'inline-flex';
+                logoutBtn.style.display = 'none';
+                productCard.style.opacity = '.45';
+                productCard.style.pointerEvents = 'none';
+            }
+        }
+
+        async function checkSession() {
+            if (!window.supabaseClient) {
+                statusEl.textContent = 'Supabase not configured';
+                return;
+            }
+            const { data } = await window.supabaseClient.auth.getSession();
+            if (data && data.session && data.session.user) {
+                setAdminUi(true, data.session.user.email);
+                fetchProducts();
+            } else {
+                setAdminUi(false);
+                productsMeta.textContent = 'Sign in to load products';
+            }
+        }
+
+        async function fetchProducts() {
+            if (!window.supabaseClient) return;
+            productsMeta.textContent = 'Loading…';
+            const { data, error } = await window.supabaseClient
+                .from('products')
+                .select('*')
+                .order('created_at', { ascending: false });
+            if (error) {
+                productsMeta.textContent = 'Error loading products';
+                return;
+            }
+            if (!data || !data.length) {
+                productsMeta.textContent = 'No products found';
+                productsTbody.innerHTML = '';
+                return;
+            }
+            productsMeta.textContent = data.length + ' products';
+            productsTbody.innerHTML = data.map(function (p) {
+                var price = '₹' + (p.price || 0).toLocaleString('en-IN');
+                var cat = p.category || '-';
+                var flags = [];
+                if (p.featured) flags.push('Featured');
+                if (p.badge) flags.push(p.badge.charAt(0).toUpperCase() + p.badge.slice(1));
+                return '<tr data-id="' + p.id + '">' +
+                    '<td>' + (p.name || '') + '</td>' +
+                    '<td><span class="pill">' + cat + '</span></td>' +
+                    '<td>' + price + '</td>' +
+                    '<td>' + (flags.length ? '<span class="pill featured">' + flags.join(' • ') + '</span>' : '<span class="muted">—</span>') + '</td>' +
+                    '<td>' +
+                    '<button type="button" class="btn-ghost" onclick="editProduct(\'' + p.id + '\')">Edit</button>' +
+                    '<button type="button" class="btn-danger" onclick="deleteProduct(\'' + p.id + '\')">Delete</button>' +
+                    '</td>' +
+                    '</tr>';
+            }).join('');
+            window.__ADMIN_PRODUCTS = data;
+        }
+
+        loginBtn.addEventListener('click', async function () {
+            if (!window.supabaseClient) return;
+            loginBtn.textContent = 'Signing in…';
+            loginBtn.disabled = true;
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const { data, error } = await window.supabaseClient.auth.signInWithPassword({ email: email, password: password });
+            if (error) {
+                alert('Login failed: ' + error.message);
+                loginBtn.textContent = 'Sign in';
+                loginBtn.disabled = false;
+                return;
+            }
+            setAdminUi(true, (data.session && data.session.user && data.session.user.email) || email);
+            loginBtn.textContent = 'Sign in';
+            loginBtn.disabled = false;
+            fetchProducts();
+        });
+
+        logoutBtn.addEventListener('click', async function () {
+            if (!window.supabaseClient) return;
+            await window.supabaseClient.auth.signOut();
+            setAdminUi(false);
+            productsTbody.innerHTML = '';
+            productsMeta.textContent = 'Signed out';
+        });
+
+        resetFormBtn.addEventListener('click', function () {
+            productForm.reset();
+            document.getElementById('productId').value = '';
+            formModePill.textContent = 'New product';
+            formModePill.style.borderColor = 'var(--border2)';
+            formModePill.style.color = 'var(--muted)';
+            imageInfo.textContent = 'Will upload to Supabase bucket product-images.';
+        });
+
+        window.editProduct = function (id) {
+            var list = window.__ADMIN_PRODUCTS || [];
+            var p = list.find(function (x) { return x.id === id; });
+            if (!p) return;
+            document.getElementById('productId').value = p.id;
+            document.getElementById('name').value = p.name || '';
+            document.getElementById('category').value = p.category || 'drones';
+            document.getElementById('price').value = p.price || '';
+            document.getElementById('original_price').value = p.original_price || '';
+            document.getElementById('badge').value = p.badge || '';
+            document.getElementById('featured').value = p.featured ? 'true' : 'false';
+            document.getElementById('description').value = p.description || '';
+            formModePill.textContent = 'Editing';
+            formModePill.style.borderColor = 'var(--accent)';
+            formModePill.style.color = 'var(--accent)';
+            imageInfo.textContent = p.image_url ? 'Current image: ' + p.image_url : 'No image set yet.';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.deleteProduct = async function (id) {
+            if (!window.supabaseClient) return;
+            if (!confirm('Delete this product? This cannot be undone.')) return;
+            await window.supabaseClient.from('products').delete().eq('id', id);
+            fetchProducts();
+        };
+
+        productForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            if (!window.supabaseClient) return;
+            saveProductBtn.textContent = 'Saving…';
+            saveProductBtn.disabled = true;
+
+            var file = imageFileInput.files[0] || null;
+            var imageUrl = null;
+
+            try {
+                if (file) {
+                    var path = 'product-' + Date.now() + '-' + file.name.replace(/\s+/g, '-').toLowerCase();
+                    var up = await window.supabaseClient.storage.from('product-images').upload(path, file, { upsert: true });
+                    if (up.error) throw up.error;
+                    var pub = window.supabaseClient.storage.from('product-images').getPublicUrl(path);
+                    imageUrl = (pub.data && pub.data.publicUrl) || null;
+                }
+
+                var payload = {
+                    name: document.getElementById('name').value.trim(),
+                    category: document.getElementById('category').value,
+                    price: parseInt(document.getElementById('price').value, 10) || 0,
+                    original_price: document.getElementById('original_price').value ? parseInt(document.getElementById('original_price').value, 10) : null,
+                    badge: document.getElementById('badge').value || null,
+                    featured: document.getElementById('featured').value === 'true',
+                    description: document.getElementById('description').value.trim() || null
+                };
+                if (imageUrl) payload.image_url = imageUrl;
+
+                var id = document.getElementById('productId').value;
+                if (id) {
+                    var q = window.supabaseClient.from('products').update(payload).eq('id', id);
+                    await q;
+                } else {
+                    await window.supabaseClient.from('products').insert(payload);
+                }
+
+                productForm.reset();
+                document.getElementById('productId').value = '';
+                formModePill.textContent = 'New product';
+                imageInfo.textContent = 'Saved. Image uploaded to product-images.';
+                fetchProducts();
+            } catch (err) {
+                alert('Failed to save product: ' + (err.message || err));
+            } finally {
+                saveProductBtn.textContent = 'Save product';
+                saveProductBtn.disabled = false;
+            }
+        });
+
+        checkSession();
+    </script>
+</body>
+
+</html>
+

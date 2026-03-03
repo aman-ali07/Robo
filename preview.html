@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RoboAlchmist – Drones, IoT & Maker Kits</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --bg: #080808;
+            --bg2: #121212;
+            --bg3: #1a1a1a;
+            --bg4: #222222;
+            --border: #ffffff15;
+            --border2: #ffffff20;
+            --text: #f5f5f7;
+            --muted: #86868b;
+            --muted2: #a1a1a6;
+            --primary: #ffffff;
+            --primary-dim: #ffffff22;
+            --orange: #333336;
+            --orange-glow: #33333633;
+            --orange-dark: #222225;
+            --green: #00d68f;
+            --font: 'Inter', sans-serif;
+            --r8: 8px;
+            --r12: 12px;
+            --r16: 16px;
+            --r24: 24px;
+            --shadow: 0 4px 24px #0006;
+            --t: .25s ease;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            line-height: 1.6;
+            overflow-x: hidden
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        img {
+            display: block;
+            max-width: 100%
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px
+        }
+
+        /* ─── SCROLLBAR ─────────────────────────────── */
+        ::-webkit-scrollbar {
+            width: 6px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0d0d0d
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 99px
+        }
+
+        /* ─── HEADER ─────────────────────────────────── */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 32px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(8, 9, 10, .82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, .07);
+            transition: box-shadow var(--t);
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 32px #000a
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -.5px
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--orange);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem
+        }
+
+        .logo span {
+            color: var(--orange)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        nav a {
+            padding: 7px 14px;
+            border-radius: var(--r8);
+            font-size: .9rem;
+            font-weight: 500;
+            color: var(--muted2);
+            transition: color var(--t), background var(--t)
+        }
+
+        nav a:hover {
+            color: var(--text);
+            background: var(--border)
+        }
+
+        nav a.active {
+            color: var(--text)
+        }
+
+        .nav-store-btn {
+            margin-left: 8px;
+            padding: 8px 20px;
+            background: var(--orange);
+            color: #fff;
+            border-radius: var(--r8);
+            font-weight: 700;
+            font-size: .875rem;
+            letter-spacing: .3px;
+            transition: background var(--t), transform var(--t), box-shadow var(--t);
+        }
+
+        .nav-store-btn:hover {
+            background: var(--orange-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px var(--orange-glow)
+        }
+
+        /* ─── HERO ───────────────────────────────────── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: 68px;
+        }
+
+        .hero-bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(180, 190, 210, .03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(180, 190, 210, .03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, #000 40%, transparent 100%);
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 600px;
+            background: radial-gradient(ellipse, #8090a812 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            min-height: calc(100vh - 68px);
+            padding-top: 48px;
+            padding-bottom: 48px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border2);
+            background: var(--border);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--muted2);
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            display: block;
+            box-shadow: 0 0 6px var(--green)
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px
+        }
+
+        .hero-text h1 em {
+            font-style: normal;
+            color: var(--orange)
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--muted2);
+            max-width: 440px;
+            margin-bottom: 36px;
+            line-height: 1.7
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--orange);
+            color: #fff;
+            font-weight: 700;
+            padding: 13px 28px;
+            border-radius: var(--r8);
+            font-size: .95rem;
+            transition: background var(--t), transform var(--t), box-shadow var(--t);
+        }
+
+        .btn-primary:hover {
+            background: var(--orange-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--orange-glow)
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border2);
+            color: var(--text);
+            font-weight: 600;
+            padding: 13px 28px;
+            border-radius: var(--r8);
+            font-size: .95rem;
+            transition: border-color var(--t), background var(--t), transform var(--t);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--orange);
+            background: var(--orange-glow);
+            transform: translateY(-2px)
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 48px
+        }
+
+        .stat-num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -1px
+        }
+
+        .stat-num span {
+            color: var(--orange)
+        }
+
+        .stat-label {
+            font-size: .78rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-top: 2px
+        }
+
+        /* Hero slider */
+        .hero-visual {
+            position: relative
+        }
+
+        .slider-track {
+            position: relative;
+            width: 100%;
+            border-radius: var(--r24);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            border: 1px solid var(--border2);
+            background: var(--bg3)
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity .7s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px
+        }
+
+        .slide.active {
+            opacity: 1
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--r16)
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, .65);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--r12);
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slide-caption h3 {
+            font-size: .95rem;
+            font-weight: 700
+        }
+
+        .slide-caption .tag {
+            background: var(--bg4);
+            border: 1px solid var(--border2);
+            color: var(--muted2);
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .slider-arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 0;
+            z-index: 5;
+            width: 100%;
+            justify-content: space-between;
+            padding: 0 12px
+        }
+
+        .sarrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .6);
+            border: 1px solid var(--border2);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+            transition: background var(--t);
+        }
+
+        .sarrow:hover {
+            background: var(--orange)
+        }
+
+        .slider-dots-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 14px
+        }
+
+        .sdot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--border2);
+            cursor: pointer;
+            transition: background var(--t), transform var(--t)
+        }
+
+        .sdot.active {
+            background: var(--orange);
+            transform: scale(1.4)
+        }
+
+        /* ─── SECTION COMMON ─────────────────────────── */
+        section {
+            padding: 100px 0
+        }
+
+        .sec-label {
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--orange);
+            margin-bottom: 12px
+        }
+
+        .sec-title {
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            font-weight: 800;
+            letter-spacing: -.5px;
+            margin-bottom: 12px
+        }
+
+        .sec-sub {
+            color: var(--muted2);
+            font-size: 1rem;
+            max-width: 520px
+        }
+
+        .sec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 48px
+        }
+
+
+        .view-all {
+            font-size: .875rem;
+            font-weight: 600;
+            color: var(--orange);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap var(--t)
+        }
+
+        .view-all:hover {
+            gap: 10px
+        }
+
+        /* ─── CATEGORIES ─────────────────────────────── */
+        .cats-section {
+            background: var(--bg2)
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cat-card {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: var(--r16);
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color var(--t), transform var(--t), box-shadow var(--t);
+            display: block;
+            color: var(--text);
+        }
+
+        .cat-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 48px #0008
+        }
+
+        .cat-img {
+            height: 180px;
+            overflow: hidden;
+            position: relative
+        }
+
+        .cat-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .45s ease
+        }
+
+        .cat-card:hover .cat-img img {
+            transform: scale(1.08)
+        }
+
+        .cat-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #00000099, transparent 60%)
+        }
+
+        .cat-icon-bg {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg3);
+            border: 1px solid var(--border2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .cat-body {
+            padding: 18px
+        }
+
+        .cat-body h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        .cat-body p {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-bottom: 12px
+        }
+
+        .cat-arrow {
+            font-size: .8rem;
+            color: var(--orange);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        /* ─── FEATURED PRODUCTS ──────────────────────── */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px
+        }
+
+        .product-card {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: var(--r16);
+            overflow: hidden;
+            transition: border-color var(--t), transform var(--t), box-shadow var(--t);
+        }
+
+        .product-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px #0009
+        }
+
+        .product-img {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: var(--bg4)
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s ease
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.07)
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--bg4);
+            border: 1px solid var(--border2);
+            color: var(--muted2);
+            font-size: .68rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 99px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .product-badge.new {
+            background: var(--green);
+            color: #000;
+            border: none
+        }
+
+        .product-badge.sale {
+            background: #f72585;
+            border: none
+        }
+
+        .product-body {
+            padding: 18px
+        }
+
+        .product-cat {
+            font-size: .72rem;
+            font-weight: 600;
+            color: var(--muted2);
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 6px
+        }
+
+        .product-name {
+            font-size: .95rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: .8rem;
+            letter-spacing: 1px
+        }
+
+        .rating-count {
+            font-size: .75rem;
+            color: var(--muted)
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text)
+        }
+
+        .product-price .original {
+            font-size: .8rem;
+            color: var(--muted);
+            text-decoration: line-through;
+            margin-left: 4px;
+            font-weight: 400
+        }
+
+        .add-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--r8);
+            background: var(--orange);
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background var(--t), transform var(--t);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .add-btn:hover {
+            background: var(--orange-dark);
+            transform: scale(1.1)
+        }
+
+        .store-cta-bar {
+            display: flex;
+            justify-content: center;
+            margin-top: 52px
+        }
+
+        /* ─── PROMO BANNER ───────────────────────────── */
+        .promo-section {
+            padding: 64px 0
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+
+        .promo-card {
+            border-radius: var(--r16);
+            overflow: hidden;
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            align-items: flex-end;
+            padding: 28px;
+            border: 1px solid var(--border);
+        }
+
+        .promo-card-1 {
+            background: linear-gradient(135deg, #0e1014, #181c22)
+        }
+
+        .promo-card-2 {
+            background: linear-gradient(135deg, #0c0d10, #141720)
+        }
+
+        .promo-bg-text {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 7rem;
+            font-weight: 900;
+            opacity: .05;
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .promo-content {
+            position: relative;
+            z-index: 1
+        }
+
+        .promo-tag {
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted2);
+            margin-bottom: 8px
+        }
+
+        .promo-content h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 6px
+        }
+
+        .promo-content p {
+            font-size: .85rem;
+            color: var(--muted2);
+            margin-bottom: 16px
+        }
+
+        .promo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg4);
+            border: 1px solid var(--border2);
+            color: var(--text);
+            padding: 9px 20px;
+            border-radius: var(--r8);
+            font-size: .85rem;
+            font-weight: 700;
+            transition: all var(--t);
+        }
+
+        .promo-btn:hover {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: #fff
+        }
+
+        .promo-card-2 .promo-tag {
+            color: var(--muted2)
+        }
+
+        .promo-card-2 .promo-btn {
+            background: var(--bg4);
+            border-color: var(--border2);
+            color: var(--text)
+        }
+
+        .promo-card-2 .promo-btn:hover {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: #fff
+        }
+
+        /* ─── WHY US ─────────────────────────────────── */
+        .why-section {
+            background: var(--bg2)
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px
+        }
+
+        .why-card {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: var(--r16);
+            padding: 28px;
+            transition: border-color var(--t), transform var(--t);
+        }
+
+        .why-card:hover {
+            border-color: var(--border2);
+            transform: translateY(-4px)
+        }
+
+        .why-icon {
+            font-size: 2rem;
+            margin-bottom: 16px
+        }
+
+        .why-card h4 {
+            font-size: .95rem;
+            font-weight: 700;
+            margin-bottom: 6px
+        }
+
+        .why-card p {
+            font-size: .82rem;
+            color: var(--muted2);
+            line-height: 1.6
+        }
+
+        /* ─── INQUIRY FORM ───────────────────────────── */
+        .form-section {
+            background: var(--bg)
+        }
+
+        .form-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: start
+        }
+
+        .form-info h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -.5px;
+            margin-bottom: 16px
+        }
+
+        .form-info p {
+            color: var(--muted2);
+            margin-bottom: 32px;
+            line-height: 1.7
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: .9rem
+        }
+
+        .contact-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--orange-glow);
+            border: 1px solid var(--orange);
+            border-radius: var(--r8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0
+        }
+
+        .inquiry-form {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: var(--r24);
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px
+        }
+
+        .form-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .form-group label {
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .5px
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: var(--bg4);
+            border: 1px solid var(--border2);
+            border-radius: var(--r8);
+            padding: 12px 14px;
+            color: var(--text);
+            font-family: var(--font);
+            font-size: .9rem;
+            outline: none;
+            transition: border-color var(--t), box-shadow var(--t);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px var(--orange-glow);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px
+        }
+
+        .form-group select option {
+            background: var(--bg4)
+        }
+
+        .submit-btn {
+            background: var(--orange);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: var(--r8);
+            font-size: .95rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: .3px;
+            transition: background var(--t), transform var(--t), box-shadow var(--t);
+        }
+
+        .submit-btn:hover {
+            background: var(--orange-dark);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--orange-glow)
+        }
+
+        .form-note {
+            font-size: .75rem;
+            color: var(--muted);
+            text-align: center
+        }
+
+        /* ─── FOOTER ─────────────────────────────────── */
+        footer {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            padding: 64px 0 32px
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px
+        }
+
+        .footer-brand .logo {
+            font-size: 1.1rem;
+            margin-bottom: 14px
+        }
+
+        .footer-brand p {
+            font-size: .85rem;
+            color: var(--muted2);
+            line-height: 1.7;
+            max-width: 280px
+        }
+
+        .footer-col h5 {
+            font-size: .8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-bottom: 16px
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .footer-col a {
+            font-size: .875rem;
+            color: var(--muted2);
+            transition: color var(--t)
+        }
+
+        .footer-col a:hover {
+            color: var(--orange)
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .footer-bottom p {
+            font-size: .8rem;
+            color: var(--muted)
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 10px
+        }
+
+        .social-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--r8);
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .85rem;
+            transition: background var(--t), border-color var(--t)
+        }
+
+        .social-btn:hover {
+            background: var(--orange);
+            border-color: var(--orange)
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header id="mainHeader">
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            Electro<span>Maker</span>
+        </div>
+        <nav>
+            <a href="preview.html" class="active">Home</a>
+            <a href="store.html">Store</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About Us</a>
+        </nav>
+        <a href="store.html" class="nav-store-btn">Shop Now →</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-glow"></div>
+        <div class="container">
+            <div class="hero-text">
+                <div class="hero-badge"><span></span> India's #1 Maker Store</div>
+                <h1>Build Smarter.<br>Fly <em>Higher.</em><br>Make Anything.</h1>
+                <p>Premium drones, IoT modules, Arduino & ESP32 kits, and DIY maker kits — for engineers, students &
+                    hobbyists.</p>
+                <div class="hero-actions">
+                    <a href="store.html" class="btn-primary">🛒 Browse Store</a>
+                    <a href="#categories" class="btn-ghost">View Categories →</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <div class="stat-num">500<span>+</span></div>
+                        <div class="stat-label">Products</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">12K<span>+</span></div>
+                        <div class="stat-label">Happy Makers</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">4.9<span>★</span></div>
+                        <div class="stat-label">Avg Rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="slider-track" id="heroSlider">
+                    <div class="slide active">
+                        <img src="https://images.unsplash.com/photo-1521405924368-64c5b84bec60?w=700&q=85"
+                            alt="FPV Drone" />
+                        <div class="slide-caption">
+                            <div>
+                                <h3>FPV Racing Drones</h3><small style="color:#999">High-performance FPV frames &
+                                    parts</small>
+                            </div>
+                            <div class="tag">Drones</div>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=85"
+                            alt="IoT Kit" />
+                        <div class="slide-caption">
+                            <div>
+                                <h3>ESP32 & IoT Modules</h3><small style="color:#999">Smart electronics for every
+                                    project</small>
+                            </div>
+                            <div class="tag">IoT</div>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=85"
+                            alt="Maker Kit" />
+                        <div class="slide-caption">
+                            <div>
+                                <h3>DIY & Maker Kits</h3><small style="color:#999">Learn by building real
+                                    projects</small>
+                            </div>
+                            <div class="tag">DIY</div>
+                        </div>
+                    </div>
+                    <div class="slider-arrows">
+                        <button class="sarrow" onclick="moveSlide(-1)">‹</button>
+                        <button class="sarrow" onclick="moveSlide(1)">›</button>
+                    </div>
+                </div>
+                <div class="slider-dots-row">
+                    <span class="sdot active" onclick="goToSlide(0)"></span>
+                    <span class="sdot" onclick="goToSlide(1)"></span>
+                    <span class="sdot" onclick="goToSlide(2)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="cats-section" id="categories">
+        <div class="container">
+            <div class="sec-head">
+                <div class="sec-head-left">
+                    <div class="sec-label">Browse</div>
+                    <div class="sec-title">Shop by Category</div>
+                    <div class="sec-sub">Everything a maker needs, organized for you.</div>
+                </div>
+                <a href="store.html" class="view-all">View All Products →</a>
+            </div>
+            <div class="cat-grid">
+
+                <a href="store.html?cat=drones" class="cat-card">
+                    <div class="cat-img">
+                        <img src="https://images.unsplash.com/photo-1521405924368-64c5b84bec60?w=400&q=80"
+                            alt="Drones" />
+                        <div class="cat-img-overlay"></div>
+                        <div class="cat-icon-bg">🚁</div>
+                    </div>
+                    <div class="cat-body">
+                        <h3>Drone Parts</h3>
+                        <p>Frames, motors, ESCs, flight controllers & FPV gear</p>
+                        <div class="cat-arrow">Shop now →</div>
+                    </div>
+                </a>
+
+                <a href="store.html?cat=iot" class="cat-card">
+                    <div class="cat-img">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80" alt="IoT" />
+                        <div class="cat-img-overlay"></div>
+                        <div class="cat-icon-bg">📡</div>
+                    </div>
+                    <div class="cat-body">
+                        <h3>IoT & Wireless Modules</h3>
+                        <p>ESP32, ESP8266, LoRa, Zigbee & more</p>
+                        <div class="cat-arrow">Shop now →</div>
+                    </div>
+                </a>
+
+                <a href="store.html?cat=electronic" class="cat-card">
+                    <div class="cat-img">
+                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&q=80"
+                            alt="Electronics" />
+                        <div class="cat-img-overlay"></div>
+                        <div class="cat-icon-bg">🖥️</div>
+                    </div>
+                    <div class="cat-body">
+                        <h3>Electronic Modules & Displays</h3>
+                        <p>OLED, TFT, sensors, relays & breakout boards</p>
+                        <div class="cat-arrow">Shop now →</div>
+                    </div>
+                </a>
+
+                <a href="store.html?cat=diy" class="cat-card">
+                    <div class="cat-img">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=80"
+                            alt="DIY Kits" />
+                        <div class="cat-img-overlay"></div>
+                        <div class="cat-icon-bg">🔧</div>
+                    </div>
+                    <div class="cat-body">
+                        <h3>DIY & Maker Kits</h3>
+                        <p>Robot cars, Arduino starter kits, school projects</p>
+                        <div class="cat-arrow">Shop now →</div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section style="background:var(--bg)">
+        <div class="container">
+            <div class="sec-head">
+                <div class="sec-head-left">
+                    <div class="sec-label">Handpicked</div>
+                    <div class="sec-title">Featured Products</div>
+                    <div class="sec-sub">Our best-sellers, loved by thousands of makers.</div>
+                </div>
+                <a href="store.html" class="view-all">View All →</a>
+            </div>
+            <div class="products-grid" id="featuredProductsGrid">
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1521405924368-64c5b84bec60?w=500&q=80"
+                            alt="FPV Frame" />
+                        <div class="product-badge">Hot</div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Drones</div>
+                        <div class="product-name">FPV Racing Frame 5" — Carbon Fiber</div>
+                        <div class="product-rating"><span class="stars">★★★★★</span><span
+                                class="rating-count">(128)</span></div>
+                        <div class="product-footer">
+                            <div class="product-price">₹1,299 <span class="original">₹1,799</span></div>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&q=80"
+                            alt="ESP32" />
+                        <div class="product-badge new">New</div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">IoT</div>
+                        <div class="product-name">ESP32 Dev Board — Dual Core Wi-Fi+BT</div>
+                        <div class="product-rating"><span class="stars">★★★★★</span><span
+                                class="rating-count">(312)</span></div>
+                        <div class="product-footer">
+                            <div class="product-price">₹349</div>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&q=80"
+                            alt="Robot Kit" />
+                        <div class="product-badge sale">Sale</div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">DIY Kits</div>
+                        <div class="product-name">DIY 4WD Robot Car Kit — With Code</div>
+                        <div class="product-rating"><span class="stars">★★★★☆</span><span
+                                class="rating-count">(89)</span></div>
+                        <div class="product-footer">
+                            <div class="product-price">₹1,099 <span class="original">₹1,499</span></div>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&q=80"
+                            alt="Arduino" />
+                        <div class="product-badge new">New</div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Electronics</div>
+                        <div class="product-name">Arduino Mega 2560 — Official Board</div>
+                        <div class="product-rating"><span class="stars">★★★★★</span><span
+                                class="rating-count">(204)</span></div>
+                        <div class="product-footer">
+                            <div class="product-price">₹799</div>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&q=80"
+                            alt="Raspberry Pi" />
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Electronics</div>
+                        <div class="product-name">Raspberry Pi 4 Model B — 4GB RAM</div>
+                        <div class="product-rating"><span class="stars">★★★★★</span><span
+                                class="rating-count">(445)</span></div>
+                        <div class="product-footer">
+                            <div class="product-price">₹4,499</div>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1521405924368-64c5b84bec60?w=500&q=80"
+                            alt="Motor" />
+                        <div class="product-badge">Hot</div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Drones</div>
+                        <div class="product-name">Brushless Motor 2306 — 2450KV</div>
+                        <div class="product-rating"><span class="stars">★★★★★</span><span
+                                class="rating-count">(167)</span></div>
+                        <div class="product-footer">
+                            <div class="product-price">₹599 <span class="original">₹750</span></div>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&q=80" alt="OLED" />
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Electronics</div>
+                        <div class="product-name">0.96" OLED Display Module — I2C</div>
+                        <div class="product-rating"><span class="stars">★★★★☆</span><span
+                                class="rating-count">(321)</span></div>
+                        <div class="product-footer">
+                            <div class="product-price">₹149</div>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&q=80"
+                            alt="Sensor Kit" />
+                        <div class="product-badge new">New</div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Parts</div>
+                        <div class="product-name">37-in-1 Sensor Kit for Arduino</div>
+                        <div class="product-rating"><span class="stars">★★★★★</span><span
+                                class="rating-count">(213)</span></div>
+                        <div class="product-footer">
+                            <div class="product-price">₹899 <span class="original">₹1,199</span></div>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&q=80"
+                            alt="Flight Controller" />
+                        <div class="product-badge">Hot</div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-cat">Drones</div>
+                        <div class="product-name">F4 Flight Controller — Betaflight</div>
+                        <div class="product-rating"><span class="stars">★★★★★</span><span
+                                class="rating-count">(98)</span></div>
+                        <div class="product-footer">
+                            <div class="product-price">₹1,599</div>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="store-cta-bar">
+                <a href="store.html" class="btn-ghost" style="font-size:1rem;padding:14px 36px">View Full Store →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO BANNERS -->
+    <section class="promo-section">
+        <div class="container">
+            <div class="promo-grid">
+                <div class="promo-card promo-card-1">
+                    <div class="promo-bg-text">🚁</div>
+                    <div class="promo-content">
+                        <div class="promo-tag">🔥 Limited Deal</div>
+                        <h3>FPV Starter Bundle</h3>
+                        <p>Frame + Motor + ESC + Flight Controller — everything to get airborne.</p>
+                        <a href="store.html?cat=drones" class="promo-btn">Shop Drones →</a>
+                    </div>
+                </div>
+                <div class="promo-card promo-card-2">
+                    <div class="promo-bg-text">⚡</div>
+                    <div class="promo-content">
+                        <div class="promo-tag">⚡ Student Kits</div>
+                        <h3>IoT Project Bundles</h3>
+                        <p>Ready-to-use ESP32 project kits with tutorials & source code included.</p>
+                        <a href="store.html?cat=iot" class="promo-btn">Shop IoT →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why-section">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:52px">
+                <div class="sec-label">Why RoboAlchmist</div>
+                <div class="sec-title">Built for Makers, By Makers</div>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">🚀</div>
+                    <h4>Fast Delivery</h4>
+                    <p>Pan-India delivery within 3–5 business days. Same-day dispatch available.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">✅</div>
+                    <h4>Quality Assured</h4>
+                    <p>Every product is tested before shipping. 100% genuine components.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🛠️</div>
+                    <h4>Technical Support</h4>
+                    <p>Get help from our expert engineers on WhatsApp, 10 AM – 7 PM.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">↩️</div>
+                    <h4>Easy Returns</h4>
+                    <p>7-day hassle-free return policy. No questions asked on defective items.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INQUIRY FORM -->
+    <section class="form-section" id="contact">
+        <div class="container">
+            <div class="form-wrap">
+                <div class="form-info">
+                    <div class="sec-label">Contact Us</div>
+                    <h2>Get in Touch with Our Team</h2>
+                    <p>Have a question, bulk order, or just want to say hi? We'd love to hear from you. Our team
+                        typically responds within 2 hours.</p>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div><strong>Email</strong><br><span style="color:var(--muted2)">hello@electromaker.in</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div><strong>WhatsApp</strong><br><span style="color:var(--muted2)">+91 98765 43210</span></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div><strong>Location</strong><br><span style="color:var(--muted2)">Hyderabad, Telangana,
+                                India</span></div>
+                    </div>
+                </div>
+                <div>
+                    <form class="inquiry-form" id="inquiryForm" onsubmit="handleSubmit(event)">
+                        <div class="form-title">Send a Message</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" name="name" placeholder="John Doe" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="email" placeholder="john@example.com" required />
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" name="phone" placeholder="+91 98765 43210" />
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <select name="subject">
+                                    <option>General Inquiry</option>
+                                    <option>Bulk Order</option>
+                                    <option>Technical Support</option>
+                                    <option>Returns & Refunds</option>
+                                    <option>Collaboration</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea name="message" placeholder="Tell us what you need..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message →</button>
+                        <p class="form-note">We reply within 2 hours during business hours (10 AM – 7 PM IST)</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom:14px">
+                        <div class="logo-icon">⚡</div>Electro<span>Maker</span>
+                    </div>
+                    <p>India's favourite store for drones, IoT modules, Arduino kits, and maker electronics. Trusted by
+                        12,000+ engineers and students.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Store</h5>
+                    <ul>
+                        <li><a href="store.html?cat=all">All Products</a></li>
+                        <li><a href="store.html?cat=drones">Drones</a></li>
+                        <li><a href="store.html?cat=iot">IoT Projects</a></li>
+                        <li><a href="store.html?cat=diy">DIY Kits</a></li>
+                        <li><a href="store.html?cat=parts">Parts & Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Collaborate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 RoboAlchmist. All rights reserved.</p>
+                <div class="footer-socials">
+                    <a class="social-btn" href="#">𝕏</a>
+                    <a class="social-btn" href="#">in</a>
+                    <a class="social-btn" href="#">📸</a>
+                    <a class="social-btn" href="#">▶</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        window.addEventListener('scroll', function () {
+            var h = document.getElementById('mainHeader');
+            if (h) h.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        var cur = 0;
+        var slides = document.querySelectorAll('.slide');
+        var sdots = document.querySelectorAll('.sdot');
+        function showSlide(n) {
+            slides.forEach(function (s) { s.classList.remove('active'); });
+            sdots.forEach(function (d) { d.classList.remove('active'); });
+            cur = (n + slides.length) % slides.length;
+            slides[cur].classList.add('active');
+            sdots[cur].classList.add('active');
+        }
+        function moveSlide(d) { showSlide(cur + d); }
+        function goToSlide(n) { showSlide(n); }
+        setInterval(function () { moveSlide(1); }, 5000);
+
+        function formatPrice(n) { return '₹' + (n || 0).toLocaleString('en-IN'); }
+        function catLabel(slug) {
+            var map = { drones: 'Drones', training: 'Training', iot: 'IoT', diy: 'DIY Kits', parts: 'Parts' };
+            return map[slug] || slug;
+        }
+        function starsHtml(rating) { return window.EM ? window.EM.starsHtml(rating) : '<span class="stars">★★★★★</span>'; }
+        function badgeClass(b) {
+            if (!b) return ''; if (b === 'hot') return ''; if (b === 'new') return ' new'; if (b === 'sale') return ' sale';
+            return '';
+        }
+        function renderPreviewCard(p) {
+            var badge = p.badge ? '<div class="product-badge' + badgeClass(p.badge) + '">' + (p.badge.charAt(0).toUpperCase() + p.badge.slice(1)) + '</div>' : '';
+            var oldPrice = p.original_price ? ' <span class="original">' + formatPrice(p.original_price) + '</span>' : '';
+            return '<a href="store.html?cat=' + (p.category || '') + '" class="product-card">' +
+                '<div class="product-img"><img src="' + (p.image_url || '') + '" alt="' + (p.name || '').replace(/"/g, '&quot;') + '"/>' + badge + '</div>' +
+                '<div class="product-body"><div class="product-cat">' + catLabel(p.category) + '</div><div class="product-name">' + (p.name || '') + '</div>' +
+                '<div class="product-rating">' + starsHtml(p.rating) + '<span class="rating-count">(' + (p.rating_count || 0) + ')</span></div>' +
+                '<div class="product-footer"><div class="product-price">' + formatPrice(p.price) + oldPrice + '</div><button class="add-btn" type="button">+</button></div></div></a>';
+        }
+
+        if (window.supabaseClient) {
+            window.supabaseClient.from('products').select('*').eq('featured', true).limit(9).then(function (res) {
+                var grid = document.getElementById('featuredProductsGrid');
+                if (grid && res.data && res.data.length) grid.innerHTML = res.data.map(renderPreviewCard).join('');
+            }).catch(function () {});
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            var form = e.target;
+            var btn = form.querySelector('.submit-btn');
+            var name = (form.querySelector('input[name="name"]') || {}).value || '';
+            var email = (form.querySelector('input[name="email"]') || {}).value || '';
+            var phone = (form.querySelector('input[name="phone"]') || {}).value || '';
+            var subject = (form.querySelector('select[name="subject"]') || {}).value || '';
+            var message = (form.querySelector('textarea[name="message"]') || {}).value || '';
+            if (window.supabaseClient) {
+                btn.textContent = 'Sending…';
+                btn.disabled = true;
+                window.supabaseClient.from('inquiries').insert({ name: name, email: email, phone: phone || null, subject: subject, message: message }).then(function () {
+                    btn.textContent = '✅ Sent!';
+                    btn.style.background = '#00d68f';
+                    form.reset();
+                    setTimeout(function () { btn.textContent = 'Send Message →'; btn.style.background = ''; btn.disabled = false; }, 3000);
+                }).catch(function () {
+                    btn.textContent = 'Error — try again';
+                    btn.disabled = false;
+                    setTimeout(function () { btn.textContent = 'Send Message →'; }, 2000);
+                });
+            } else {
+                btn.textContent = '✅ Sent!';
+                btn.style.background = '#00d68f';
+                setTimeout(function () { btn.textContent = 'Send Message →'; btn.style.background = ''; form.reset(); }, 3000);
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cart – RoboAlchmist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #080808;
+            --bg2: #121212;
+            --bg3: #1a1a1a;
+            --bg4: #222222;
+            --border: #ffffff15;
+            --border2: #ffffff20;
+            --text: #f5f5f7;
+            --muted: #86868b;
+            --muted2: #a1a1a6;
+            --primary: #ffffff;
+            --orange: #333336;
+            --orange-glow: #33333633;
+            --orange-dark: #222225;
+            --green: #00d68f;
+            --font: 'Inter', sans-serif;
+            --r8: 8px;
+            --r12: 12px;
+            --r16: 16px;
+            --t: .22s ease;
+        }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        img { display: block; max-width: 100%; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+
+        header {
+            position: sticky; top: 0; z-index: 100;
+            height: 64px; display: flex; align-items: center; padding: 0 32px;
+            background: rgba(8, 9, 10, .8); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
+        }
+        .h-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .logo { display: flex; align-items: center; gap: 9px; font-size: 1.15rem; font-weight: 800; }
+        .logo-icon { width: 30px; height: 30px; background: var(--orange); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+        .logo span { color: var(--orange); }
+        .h-nav { display: flex; align-items: center; gap: 4px; }
+        .h-nav a { padding: 6px 13px; border-radius: var(--r8); font-size: .875rem; font-weight: 500; color: var(--muted2); }
+        .h-nav a:hover { color: var(--text); }
+        .h-nav a.active { color: var(--text); background: var(--border); }
+
+        .page-head { padding: 32px 32px 24px; border-bottom: 1px solid var(--border); }
+        .page-head h1 { font-size: 1.75rem; font-weight: 800; }
+        .page-head p { color: var(--muted2); font-size: .9rem; margin-top: 4px; }
+
+        .cart-section { padding: 32px; }
+        .cart-empty {
+            text-align: center; padding: 64px 24px; background: var(--bg3); border: 1px solid var(--border);
+            border-radius: var(--r16); color: var(--muted2);
+        }
+        .cart-empty a { color: var(--orange); font-weight: 600; margin-top: 16px; display: inline-block; }
+        .cart-list { display: flex; flex-direction: column; gap: 16px; }
+        .cart-row {
+            display: grid; grid-template-columns: 80px 1fr auto auto auto;
+            gap: 20px; align-items: center; padding: 16px; background: var(--bg3);
+            border: 1px solid var(--border); border-radius: var(--r12);
+        }
+        .cart-row img { width: 80px; height: 80px; object-fit: cover; border-radius: var(--r8); }
+        .cart-row .name { font-weight: 700; font-size: .95rem; }
+        .cart-row .price { font-weight: 800; }
+        .cart-row input[type="number"] {
+            width: 56px; background: var(--bg4); border: 1px solid var(--border2); color: var(--text);
+            padding: 6px 8px; border-radius: var(--r8); font-size: .875rem; text-align: center;
+        }
+        .cart-row .remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 4px; }
+        .cart-row .remove:hover { color: #f87171; }
+        .cart-total {
+            margin-top: 24px; padding: 20px; background: var(--bg3); border: 1px solid var(--border);
+            border-radius: var(--r12); text-align: right;
+        }
+        .cart-total .label { color: var(--muted2); font-size: .9rem; }
+        .cart-total .amount { font-size: 1.5rem; font-weight: 800; margin-top: 4px; }
+        .checkout-btn {
+            display: inline-block; margin-top: 16px; padding: 14px 32px; background: var(--orange);
+            color: #fff; font-weight: 700; border-radius: var(--r8); border: none; cursor: pointer;
+            font-size: 1rem; transition: background var(--t);
+        }
+        .checkout-btn:hover { background: var(--orange-dark); }
+        .checkout-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        footer {
+            background: var(--bg2); border-top: 1px solid var(--border); padding: 32px 0; text-align: center;
+        }
+        footer p { font-size: .8rem; color: var(--muted); }
+        footer span { color: var(--orange); }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="h-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">⚡</div>
+                Robo<span>Alchmist</span>
+            </a>
+            <div class="h-nav">
+                <a href="index.html">Home</a>
+                <a href="store.html">Store</a>
+                <a href="cart.html" class="active">Cart</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-head">
+        <div class="container">
+            <h1>Your Cart</h1>
+            <p id="cartSummary">Loading…</p>
+        </div>
+    </div>
+
+    <div class="cart-section">
+        <div class="container">
+            <div id="cartEmpty" class="cart-empty" style="display:none">
+                <p>Your cart is empty.</p>
+                <a href="store.html">Continue shopping →</a>
+            </div>
+            <div id="cartContent" style="display:none">
+                <div class="cart-list" id="cartList"></div>
+                <div class="cart-total">
+                    <div class="label">Total</div>
+                    <div class="amount" id="cartTotal">₹0</div>
+                    <button type="button" class="checkout-btn" id="checkoutBtn">Place order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 <span>RoboAlchmist</span>. All rights reserved. &nbsp;|&nbsp; <a href="store.html" style="color:var(--orange)">← Back to Store</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function formatPrice(n) { return '₹' + (n || 0).toLocaleString('en-IN'); }
+
+        function loadCart() {
+            var emptyEl = document.getElementById('cartEmpty');
+            var contentEl = document.getElementById('cartContent');
+            var summaryEl = document.getElementById('cartSummary');
+            var listEl = document.getElementById('cartList');
+            var totalEl = document.getElementById('cartTotal');
+            if (!window.supabaseClient) {
+                summaryEl.textContent = 'Configure Supabase in js/supabase.js';
+                emptyEl.style.display = 'block';
+                return;
+            }
+            if (!window.EM) {
+                summaryEl.textContent = 'Missing js/app.js';
+                emptyEl.style.display = 'block';
+                return;
+            }
+
+            window.EM.ensureAnonAuth().then(function () {
+                return window.supabaseClient
+                    .from('cart_items')
+                    .select('id, product_id, quantity, products(id, name, image_url, price)');
+            }).then(function (res) {
+                    var rows = (res.data || []).filter(function (r) { return r.products; });
+                    if (rows.length === 0) {
+                        summaryEl.textContent = 'No items in your cart.';
+                        emptyEl.style.display = 'block';
+                        contentEl.style.display = 'none';
+                        return;
+                    }
+                    summaryEl.textContent = rows.length + ' item(s) in your cart';
+                    emptyEl.style.display = 'none';
+                    contentEl.style.display = 'block';
+                    var total = 0;
+                    listEl.innerHTML = rows.map(function (row) {
+                        var p = row.products;
+                        var subtotal = (p.price || 0) * (row.quantity || 1);
+                        total += subtotal;
+                        return '<div class="cart-row" data-id="' + row.id + '" data-product-id="' + (p.id || '') + '" data-price="' + (p.price || 0) + '">' +
+                            '<img src="' + (p.image_url || '') + '" alt=""/>' +
+                            '<div class="name">' + (p.name || '') + '</div>' +
+                            '<div class="price">' + formatPrice(p.price) + '</div>' +
+                            '<input type="number" min="1" value="' + (row.quantity || 1) + '" onchange="updateQty(this)"/>' +
+                            '<button type="button" class="remove" onclick="removeItem(this)" aria-label="Remove">✕</button></div>';
+                    }).join('');
+                    totalEl.textContent = formatPrice(total);
+
+                    document.getElementById('checkoutBtn').onclick = placeOrder;
+                }).catch(function () {
+                    summaryEl.textContent = 'Could not load cart.';
+                    emptyEl.style.display = 'block';
+                });
+        }
+
+        function updateQty(input) {
+            var row = input.closest('.cart-row');
+            var id = row.dataset.id;
+            var qty = Math.max(1, parseInt(input.value, 10) || 1);
+            if (!window.supabaseClient || !id) return;
+            window.supabaseClient.from('cart_items').update({ quantity: qty }).eq('id', id).then(function () { loadCart(); });
+        }
+
+        function removeItem(btn) {
+            var row = btn.closest('.cart-row');
+            var id = row.dataset.id;
+            if (!window.supabaseClient || !id) return;
+            window.supabaseClient.from('cart_items').delete().eq('id', id).then(function () { loadCart(); });
+        }
+
+        function placeOrder() {
+            var btn = document.getElementById('checkoutBtn');
+            var email = window.prompt('Enter your email to place the order:');
+            if (!email || !email.trim()) return;
+            if (!window.supabaseClient) return;
+            btn.disabled = true;
+            btn.textContent = 'Placing…';
+            if (!window.EM) return;
+            window.EM.ensureAnonAuth()
+                .then(function () {
+                    return window.supabaseClient.rpc('place_order', { p_email: email.trim() });
+                })
+                .then(function () {
+                    btn.textContent = 'Order placed ✓';
+                    btn.style.background = '#00d68f';
+                    document.getElementById('cartSummary').textContent = 'Thank you! We will contact you at your email.';
+                    loadCart();
+                })
+                .catch(function () {
+                    btn.textContent = 'Error — try again';
+                    btn.disabled = false;
+                });
+        }
+
+        loadCart();
+    </script>
+</body>
+
+</html>

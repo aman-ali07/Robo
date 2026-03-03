@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RoboAlchmist – DJI Style Fullscreen Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #080808;
+            --bg2: #121212;
+            --bg3: #1a1a1a;
+            --bg4: #222222;
+            --border: #ffffff15;
+            --border2: #ffffff20;
+            --text: #f5f5f7;
+            --muted: #86868b;
+            --muted2: #a1a1a6;
+            --primary: #ffffff;
+            --primary-dim: #ffffff22;
+            --orange: #333336;
+            --orange-glow: #33333633;
+            --orange-dark: #222225;
+            --green: #00d68f;
+            --font: 'Inter', sans-serif;
+            --r8: 8px;
+            --r12: 12px;
+            --r16: 16px;
+            --shadow: 0 4px 24px #0006;
+            --t: .25s ease;
+        }
+
+        html,
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            /* Force full screen only, no scrolling */
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* ─── HEADER ─────────────────────────────────── */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 32px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(8, 8, 8, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--primary);
+            color: var(--bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .logo span {
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a {
+            padding: 7px 14px;
+            border-radius: var(--r8);
+            font-size: .9rem;
+            font-weight: 500;
+            color: var(--muted2);
+            transition: color var(--t), background var(--t);
+            cursor: pointer;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--text);
+            background: var(--border);
+        }
+
+        .nav-cart-btn {
+            margin-left: 12px;
+            padding: 8px 16px;
+            background: var(--primary);
+            color: var(--bg);
+            border-radius: var(--r8);
+            font-weight: 700;
+            font-size: .875rem;
+            letter-spacing: .3px;
+            transition: all var(--t);
+        }
+
+        .nav-cart-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* ─── FULLSCREEN SLIDER ───────────────────────── */
+        .fullscreen-slider {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .fs-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .fs-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* Slide Backgrounds */
+        .fs-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Dark overlays to ensure text readable */
+        .fs-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(8, 8, 8, 0.9) 0%, rgba(8, 8, 8, 0.5) 100%);
+            z-index: -1;
+        }
+
+        /* Layout within slide */
+        .fs-content-wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 1400px;
+            height: 100%;
+            padding-top: 80px;
+            /* offset header */
+            padding-bottom: 40px;
+            align-items: center;
+            gap: 60px;
+        }
+
+        /* Left text */
+        .fs-text-side {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .fs-tag {
+            display: inline-block;
+            border: 1px solid var(--border2);
+            color: var(--muted2);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .fs-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+
+        .fs-desc {
+            font-size: 1.15rem;
+            color: var(--muted2);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .fs-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: var(--bg);
+            font-weight: 700;
+            padding: 16px 36px;
+            border-radius: var(--r8);
+            font-size: 1.05rem;
+            transition: all var(--t);
+        }
+
+        .fs-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Right Product Mini Showcase */
+        .fs-visual-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mini-product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .mini-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--r16);
+            padding: 20px;
+            transition: border-color var(--t), transform var(--t);
+        }
+
+        .mini-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .mini-img {
+            width: 100%;
+            height: 160px;
+            background: var(--bg4);
+            border-radius: var(--r8);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .mini-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mini-title {
+            font-size: .95rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .mini-price {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        /* Navigation Dots */
+        .fs-nav {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 20;
+        }
+
+        .fs-dot {
+            width: 48px;
+            height: 4px;
+            background: var(--border2);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fs-dot::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+        }
+
+        .fs-dot.active {
+            background: var(--primary-dim);
+        }
+
+        .fs-dot.active::after {
+            transition: width 5s linear;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            Robo<span>Alchmist</span>
+        </div>
+        <nav>
+            <a onclick="goToSlide(0)" id="nav-0" class="active">FPV Range</a>
+            <a onclick="goToSlide(1)" id="nav-1">Training Drones</a>
+            <a onclick="goToSlide(2)" id="nav-2">IoT Projects</a>
+            <a onclick="goToSlide(3)" id="nav-3">DIY Kits</a>
+        </nav>
+        <a href="cart.html" class="nav-cart-btn" id="cartCountBtn">Cart (0)</a>
+    </header>
+
+    <!-- FULLSCREEN SLIDER -->
+    <div class="fullscreen-slider">
+
+        <!-- SLIDE 1: FPV RANGE -->
+        <div class="fs-slide active">
+            <div class="fs-bg"
+                style="background-image: url('https://images.unsplash.com/photo-1521405924368-64c5b84bec60?q=80&w=2000&auto=format&fit=crop');">
+            </div>
+            <div class="fs-content-wrapper">
+                <div class="fs-text-side">
+                    <div class="fs-tag">Section 1 of 4</div>
+                    <h1 class="fs-title">Explore our FPV Range</h1>
+                    <p class="fs-desc">Experience the ultimate aerial freedom. High-performance frames, carbon fibre
+                        props, and lightning-fast flight controllers designed for cinematic capture and drone racing.
+                    </p>
+                    <a href="store.html?cat=drones" class="fs-btn">Shop FPV Drones →</a>
+                </div>
+                <div class="fs-visual-side">
+                    <div class="mini-product-grid" data-category="drones">
+                        <div class="mini-card">
+                            <div class="mini-img"><img
+                                    src="https://images.unsplash.com/photo-1527977966376-1c8408f9f108?q=80&w=800&auto=format&fit=crop"
+                                    alt="Drone"></div>
+                            <div class="mini-title">Carbon FPV Frame 5"</div>
+                            <div class="mini-price">₹1,299</div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mini-img"><img
+                                    src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=800&auto=format&fit=crop"
+                                    alt="Motors"></div>
+                            <div class="mini-title">2306 Brushless Motors</div>
+                            <div class="mini-price">₹599</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: TRAINING DRONES -->
+        <div class="fs-slide">
+            <div class="fs-bg"
+                style="background-image: url('https://images.unsplash.com/photo-1506947411487-a56738267384?q=80&w=2000&auto=format&fit=crop');">
+            </div>
+            <div class="fs-content-wrapper">
+                <div class="fs-text-side">
+                    <div class="fs-tag">Section 2 of 4</div>
+                    <h1 class="fs-title">Explore Training Drones</h1>
+                    <p class="fs-desc">Perfect for beginners and schools. Durable, easy-to-fly quadcopters built to
+                        survive early crashes while teaching the fundamentals of flight mechanics.</p>
+                    <a href="store.html?cat=training" class="fs-btn">Shop Training Kits →</a>
+                </div>
+                <div class="fs-visual-side">
+                    <div class="mini-product-grid" data-category="training">
+                        <div class="mini-card">
+                            <div class="mini-img"><img
+                                    src="https://images.unsplash.com/photo-1506947411487-a56738267384?q=80&w=800&auto=format&fit=crop"
+                                    alt="Trainer"></div>
+                            <div class="mini-title">Student Micro Drone</div>
+                            <div class="mini-price">₹2,499</div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mini-img"><img
+                                    src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?q=80&w=800&auto=format&fit=crop"
+                                    alt="Controller"></div>
+                            <div class="mini-title">Beginner Radio Tx</div>
+                            <div class="mini-price">₹1,899</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: IOT PROJECTS -->
+        <div class="fs-slide">
+            <div class="fs-bg"
+                style="background-image: url('https://images.unsplash.com/photo-1527977966376-1c8408f9f108?q=80&w=2000&auto=format&fit=crop');">
+            </div>
+            <div class="fs-content-wrapper">
+                <div class="fs-text-side">
+                    <div class="fs-tag">Section 3 of 4</div>
+                    <h1 class="fs-title">IoT Projects for Schools & Colleges</h1>
+                    <p class="fs-desc">Empower the next generation of engineers. Our IoT kits include ESP32 boards,
+                        sensors, and cloud modules to bring smart projects to life.</p>
+                    <a href="store.html?cat=iot" class="fs-btn">Browse IoT Modules →</a>
+                </div>
+                <div class="fs-visual-side">
+                    <div class="mini-product-grid" data-category="iot">
+                        <div class="mini-card">
+                            <div class="mini-img"><img
+                                    src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?q=80&w=800&auto=format&fit=crop"
+                                    alt="ESP32"></div>
+                            <div class="mini-title">ESP32 Dev Board</div>
+                            <div class="mini-price">₹399</div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mini-img"><img
+                                    src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?q=80&w=800&auto=format&fit=crop"
+                                    alt="Sensors"></div>
+                            <div class="mini-title">Smart Weather Kit</div>
+                            <div class="mini-price">₹1,150</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: DIY KITS -->
+        <div class="fs-slide">
+            <div class="fs-bg"
+                style="background-image: url('https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=2000&auto=format&fit=crop');">
+            </div>
+            <div class="fs-content-wrapper">
+                <div class="fs-text-side">
+                    <div class="fs-tag">Section 4 of 4</div>
+                    <h1 class="fs-title">DIY Kits and Parts</h1>
+                    <p class="fs-desc">Everything a maker needs. From comprehensive Arduino starter kits to individual
+                        robotic chassis, servos, and breadboards.</p>
+                    <a href="store.html?cat=diy" class="fs-btn">Start Building →</a>
+                </div>
+                <div class="fs-visual-side">
+                    <div class="mini-product-grid" data-category="diy">
+                        <div class="mini-card">
+                            <div class="mini-img"><img
+                                    src="https://images.unsplash.com/photo-1553406830-ef2513451d76?q=80&w=800&auto=format&fit=crop"
+                                    alt="Arduino"></div>
+                            <div class="mini-title">Ultimate Starter Kit</div>
+                            <div class="mini-price">₹3,450</div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mini-img"><img
+                                    src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800&auto=format&fit=crop"
+                                    alt="Robot"></div>
+                            <div class="mini-title">4WD Robot Chassis</div>
+                            <div class="mini-price">₹850</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PROGRESS DOTS -->
+    <div class="fs-nav">
+        <div class="fs-dot active" onclick="goToSlide(0)"></div>
+        <div class="fs-dot" onclick="goToSlide(1)"></div>
+        <div class="fs-dot" onclick="goToSlide(2)"></div>
+        <div class="fs-dot" onclick="goToSlide(3)"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        const slides = document.querySelectorAll('.fs-slide');
+        const dots = document.querySelectorAll('.fs-dot');
+        const navLinks = [
+            document.getElementById('nav-0'),
+            document.getElementById('nav-1'),
+            document.getElementById('nav-2'),
+            document.getElementById('nav-3')
+        ];
+        let curSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            slides[curSlide].classList.remove('active');
+            dots[curSlide].classList.remove('active');
+            navLinks[curSlide].classList.remove('active');
+            curSlide = index;
+            slides[curSlide].classList.add('active');
+            const dot = dots[curSlide];
+            dot.classList.remove('active');
+            void dot.offsetWidth;
+            dot.classList.add('active');
+            navLinks[curSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide((curSlide + 1) % slides.length);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetInterval();
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        resetInterval();
+
+        function formatPrice(n) {
+            return '₹' + (n || 0).toLocaleString('en-IN');
+        }
+
+        function renderMiniGrid(container, products) {
+            if (!container || !products || !products.length) return;
+            var html = '';
+            products.slice(0, 2).forEach(function (p) {
+                html += '<a href="store.html?cat=' + (p.category || '') + '" class="mini-card">' +
+                    '<div class="mini-img"><img src="' + (p.image_url || '') + '" alt="' + (p.name || '').replace(/"/g, '&quot;') + '"></div>' +
+                    '<div class="mini-title">' + (p.name || '') + '</div>' +
+                    '<div class="mini-price">' + formatPrice(p.price) + '</div></a>';
+            });
+            if (html) container.innerHTML = html;
+        }
+
+        function updateCartCount() {
+            var btn = document.getElementById('cartCountBtn');
+            if (!btn || !window.supabaseClient) return;
+            if (!window.EM) return;
+            window.EM.ensureAnonAuth().then(function () {
+                return window.supabaseClient.from('cart_items').select('id', { count: 'exact', head: true });
+            }).then(function (r) {
+                var n = (r && r.count != null) ? r.count : 0;
+                btn.textContent = 'Cart (' + n + ')';
+            }).catch(function () { });
+        }
+
+        if (window.supabaseClient) {
+            var categories = ['drones', 'training', 'iot', 'diy'];
+            categories.forEach(function (cat, i) {
+                window.supabaseClient.from('products').select('id,name,price,image_url,category')
+                    .eq('category', cat).limit(2).then(function (res) {
+                        var grid = document.querySelector('.fs-slide:nth-child(' + (i + 1) + ') .mini-product-grid');
+                        if (grid && res.data && res.data.length) renderMiniGrid(grid, res.data);
+                    }).catch(function () {});
+            });
+            updateCartCount();
+        }
+    </script>
+</body>
+
+</html>
